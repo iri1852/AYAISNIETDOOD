@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voor Jou — Troost voor mijn vriendin</title>
+  <meta name="description" content="Een kleine liefdevolle website om iemand met keelpijn op te vrolijken." />
+  <style>
+    :root{--bg:#fff9f7;--card:#fff;--accent:#e0566f;--muted:#6b7280;--maxw:760px}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#fff 0%,#fff9f7 100%);color:#111;margin:0;padding:24px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .wrap{max-width:var(--maxw);width:100%}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{width:72px;height:72px;flex:0 0 72px;background:linear-gradient(135deg,#ffdede,#ffd9f0);border-radius:16px;display:flex;align-items:center;justify-content:center}
+    .logo svg{width:48px;height:48px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,0.06);}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+    .message{font-size:16px;line-height:1.45}
+
+    .examples{margin-top:14px;display:grid;gap:12px}
+    .example{border:1px dashed #f3d3da;padding:12px;border-radius:8px;background:linear-gradient(180deg,rgba(224,86,111,0.02),transparent)}
+    .example pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:15px}
+    .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    button{background:var(--accent);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(224,86,111,0.12)}
+
+    footer{margin-top:14px;color:var(--muted);font-size:13px}
+
+    @media(min-width:760px){.hero{grid-template-columns:1fr 280px}}
+
+    .illustration{display:flex;align-items:center;justify-content:center}
+    .copy-feedback{font-size:13px;color:green;margin-left:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 21s-6-4.35-9-8C1 9 4 4 8 4c2.5 0 3.75 1.7 4 2.5C12.25 5.7 13.5 4 16 4c4 0 7 5 4 9-3 3.65-9 8-9 8z" fill="#e0566f" opacity="0.95"/>
+          <path d="M9 8c.8 0 1.6.6 2 1.2C11 8.6 11.8 8 12.6 8 14.2 8 15.6 9.4 15.6 11S14.2 14 12.6 14H9V8z" fill="#fff" opacity="0.6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Voor Jou — Een kleine troost</h1>
+        <p class="lead">Meerdere voorbeeldberichten om uit te kiezen. Druk op "Kopieer" om tekst te gebruiken, of "Print" om een papieren versie te maken.</p>
+      </div>
+    </header>
+
+    <main class="card">
+      <section class="hero">
+        <div>
+          <div class="message">
+            <strong>Deze site is speciaal gemaakt om jouw vriendin op te vrolijken — kies een tekst en stuur 'm of lees 'm samen.</strong>
+          </div>
+
+          <div class="examples" id="examples">
+            <!-- Voorbeeldteksten worden in HTML geplaatst -->
+          </div>
+
+          <div class="actions">
+            <button onclick="window.print()">Print / Download als PDF</button>
+            <button class="ghost" onclick="toggleContrast()">Wissel Contrast</button>
+          </div>
+
+        </div>
+
+        <aside class="illustration" aria-hidden="true">
+          <!-- Eenvoudige SVG illustratie -->
+          <svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="240" height="160" rx="14" fill="#fff" />
+            <g transform="translate(20,18)">
+              <ellipse cx="88" cy="102" rx="70" ry="26" fill="#fdeef2" />
+              <path d="M22 60c8-18 34-34 66-26s48 30 52 46c4 16-8 24-20 26-12 2-18-6-34-6s-24 10-36 8c-12-2-28-26-28-48z" fill="#ffdede" />
+              <circle cx="72" cy="56" r="28" fill="#fff4f6" />
+              <path d="M64 50c2 3 6 3 8 0" stroke="#e56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="8" y="136" fill="#e0566f" font-size="12" font-weight="700">Een warme knuffel voor nu</text>
+            </g>
+          </svg>
+        </aside>
+      </section>
+
+      <footer>
+        <p>Privacy: er wordt niets bijgehouden of gedeeld. Dit is een eenvoudige statische pagina. Link gedeeld via anonieme hosting kan tijdelijk zijn.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const examples = [
+      {
+        title: 'Lief en persoonlijk (kort)',
+        text: 'Lieve [naam],\n\nIk wens je een zachte dag en veel rust. Neem een warme thee en weet dat ik aan je denk. Kusjes en beterschap!\n\n- Met liefde'
+      },
+      {
+        title: 'Warm en troostend (uitgebreid)',
+        text: 'Lieve [naam],\n\nHet doet me pijn om te zien dat je keel zo naar is. Probeer veel te drinken, honing in de thee en vooral: rust. Als je wilt kom ik langs met soep en een dekentje.\n\nHeel veel knuffels en beterschap,\n[je naam]'
+      },
+      {
+        title: 'Speels & luchtig',
+        text: 'Hoi topper!\n\nJe keel mag dan protesteren, maar jouw lach wint altijd. Rust uit, eet wat zachte dingen en voor je het weet zing je weer vals met me mee. \n\nDikke kus!'
+      },
+      {
+        title: 'Kort en krachtig',
+        text: 'Beterschap! Ik denk aan je. Als je iets nodig hebt, bel of app direct. 💙'
+      },
+      {
+        title: 'Poëtisch',
+        text: 'In zachte nachten en in licht van dag,\nEen fluister van zorg, een warme lach.\nRust zacht, herstel snel en wees niet bang,\nMijn gedachten zijn bij jou, heel lang.'
+      },
+      {
+        title: 'Grappig (voor wie humor wil)',
+        text: 'Dokter zegt: minder schreeuwen, meer fluisteren.\nDus fluister die gênante liedjes zachtjes, en genezing komt snel. 😉\nBeterschap ster!' 
+      }
+    ];
+
+    function el(tag, attrs={}, children=[]) {
+      const e = document.createElement(tag);
+      for (const k in attrs) {
+        if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+      }
+      (Array.isArray(children)?children:[children]).flat().forEach(c => { if (typeof c === 'string') e.appendChild(document.createTextNode(c)); else if (c) e.appendChild(c); });
+      return e;
+    }
+
+    const container = document.getElementById('examples');
+    examples.forEach((ex, idx) => {
+      const box = el('div',{class:'example',role:'region','aria-label':ex.title});
+      const h = el('strong',{}, ex.title);
+      const pre = el('pre',{}, ex.text);
+      const actions = el('div',{class:'actions'});
+      const copyBtn = el('button',{}, 'Kopieer');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(ex.text);
+          const fb = el('span',{class:'copy-feedback'}, 'Gekopieerd!');
+          actions.appendChild(fb);
+          setTimeout(()=>fb.remove(),1800);
+        } catch (err) {
+          alert('Kopiëren niet beschikbaar in deze omgeving. Selecteer en kopieer handmatig.');
+        }
+      });
+      const useBtn = el('button',{class:'ghost'}, 'Toon in groot');
+      useBtn.addEventListener('click', ()=>{
+        showLarge(ex);
+      });
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(useBtn);
+
+      box.appendChild(h);
+      box.appendChild(pre);
+      box.appendChild(actions);
+      container.appendChild(box);
+    });
+
+    function showLarge(example){
+      const win = window.open('', '_blank', 'noopener');
+      const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${example.title}</title><style>body{font-family:Arial,Helvetica,sans-serif;padding:36px;background:#fff;color:#111} .card{max-width:780px;margin:0 auto;padding:28px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.06)} pre{white-space:pre-wrap;font-size:18px;line-height:1.5}</style></head><body><div class="card"><h2>${example.title}</h2><pre>${example.text.replace(/</g,'&lt;')}</pre><p><button onclick="window.print()">Print</button> <button onclick="window.close()">Sluit</button></p></div></body></html>`;
+      win.document.write(html);
+      win.document.close();
+    }
+
+    function toggleContrast(){
+      document.body.style.background = document.body.style.background ? '' : '#fff1f4';
+    }
+  </script>
+</body>
+</html>
